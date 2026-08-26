@@ -11,7 +11,9 @@
   --slate-1000: hsl(202, 55%, 12%);
   --white: #ffffff;
 }
-
+::selection{
+  background-color: #F9F9DF;
+}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -350,7 +352,6 @@ label {
   }
 }
 
-/* إعداد عنصر الخلفية ليملأ الشاشة خلف المحتوى */
 #vanta-bg {
   position: fixed;
   top: 0;
@@ -360,7 +361,6 @@ label {
   z-index: -1;
 }
 
-/* التأكد من أن الجسم يظهر شفافاً لترى الحركة خلفه */
 body {
   margin: 0;
   background: transparent !important;
