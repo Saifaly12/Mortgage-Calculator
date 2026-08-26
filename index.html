@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mortgage Calculator</title>
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="shortcut icon" href="./images/7d91c348-093e-4c15-bba0-67300b496f19.jfif" type="image/x-icon">
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+<body>
+  <div id="vanta-bg"></div>
+  <main class="calculator-card">
+    <!-- Left Section: Form -->
+    <section class="form-container">
+      <div class="form-header">
+        <h1>Mortgage Calculator</h1>
+        <button type="button" class="clear-btn" id="clearBtn">Clear All</button>
+      </div>
+
+      <form id="mortgageForm" novalidate>
+        <!-- Mortgage Amount -->
+        <div class="form-group" id="amountGroup">
+          <label for="amount">Mortgage Amount</label>
+          <div class="input-wrapper">
+            <span class="unit-tag">£</span>
+            <input type="text" id="amount" autocomplete="off" />
+          </div>
+          <span class="error-msg">This field is required</span>
+        </div>
+
+        <!-- Term & Rate Row -->
+        <div class="form-row">
+          <div class="form-group" id="termGroup">
+            <label for="term">Mortgage Term</label>
+            <div class="input-wrapper">
+              <input type="text" id="term" autocomplete="off" />
+              <span class="unit-tag">years</span>
+            </div>
+            <span class="error-msg">This field is required</span>
+          </div>
+
+          <div class="form-group" id="rateGroup">
+            <label for="rate">Interest Rate</label>
+            <div class="input-wrapper">
+              <input type="text" id="rate" autocomplete="off" />
+              <span class="unit-tag">%</span>
+            </div>
+            <span class="error-msg">This field is required</span>
+          </div>
+        </div>
+
+        <!-- Mortgage Type -->
+        <div class="form-group" id="typeGroup">
+          <label>Mortgage Type</label>
+          <label class="radio-option">
+            <input type="radio" name="type" value="repayment" />
+            <span>Repayment</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="type" value="interest-only" />
+            <span>Interest Only</span>
+          </label>
+          <span class="error-msg">This field is required</span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="calculate-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24">
+            <path fill="#122f3f" d="M19 2H5a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3ZM7 5h10v3H7V5Zm2 14H7v-2h2v2Zm0-4H7v-2h2v2Zm4 4h-2v-2h2v2Zm0-4h-2v-2h2v2Zm4 4h-2v-6h2v6Z"/>
+          </svg>
+          Calculate Repayments
+        </button>
+      </form>
+    </section>
+
+    <!-- Right Section: Results -->
+    <section class="results-container">
+      <!-- State 1: Empty -->
+      <div class="results-empty" id="resultsEmpty">
+        <svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" fill="none" viewBox="0 0 192 192">
+          <path fill="#0E2431" d="M0 0h192v192H0z"/>
+          <g transform="translate(20, 20)">
+            <rect x="20" y="30" width="100" height="120" rx="10" fill="#133040" stroke="#2c4d63" stroke-width="2"/>
+            <rect x="35" y="45" width="70" height="8" rx="4" fill="#e3f4fc" opacity="0.3"/>
+            <rect x="35" y="60" width="50" height="8" rx="4" fill="#e3f4fc" opacity="0.3"/>
+            <circle cx="105" cy="115" r="30" fill="#d7da2b"/>
+            <path d="M95 110h20M95 120h20M105 100v30" stroke="#122f3f" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <h2>Results shown here</h2>
+        <p>Complete the form and click “calculate repayments” to see what your monthly repayments would be.</p>
+      </div>
+
+      <!-- State 2: Active Results -->
+      <div class="results-active" id="resultsActive">
+        <h2>Your results</h2>
+        <p class="desc">Your results are shown below based on the information you provided. To adjust the results, edit the form and click “calculate repayments” again.</p>
+        
+        <div class="results-box">
+          <div class="monthly-section">
+            <label>Your monthly repayments</label>
+            <div class="monthly-amount" id="monthlyResult">£0.00</div>
+          </div>
+          <div>
+            <label>Total you'll repay over the term</label>
+            <div class="total-amount" id="totalResult">£0.00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+  <script>
+    VANTA.BIRDS({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      backgroundColor: 0x122F3F, 
+      color1: 0x122f3f,          
+      color2: 0xd7da2b,          
+      birdSize: 1.20,
+      quantity: 4.00
+    });
+  </script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
